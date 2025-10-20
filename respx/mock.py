@@ -74,14 +74,12 @@ class HTTPXMock:
         for patcher in self._patchers:
             patcher.start()
 
-    def stop(self) -> None:
+    def stop(self) ->None:
         """
         Stops mocking httpx.
         """
-        while self._patchers:
-            patcher = self._patchers.pop()
+        for patcher in self._patchers:
             patcher.stop()
-        self.clear()
 
     def add(self, pattern: RequestPattern, alias: typing.Optional[str] = None) -> None:
         self._patterns.append(pattern)
