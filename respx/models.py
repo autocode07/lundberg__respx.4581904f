@@ -15,56 +15,52 @@ isregex = partial(istype, Regex)
 
 
 class ResponseTemplate:
-    def __init__(
-        self,
-        status_code: typing.Optional[int] = None,
-        headers: typing.Optional[HeaderTypes] = None,
-        content: typing.Optional[ContentDataTypes] = None,
-        context: typing.Optional[Kwargs] = None,
-    ) -> None:
-        self.http_version = 1.1
-        self.status_code = status_code or 200
-        self.context = context if context is not None else {}
-        self._headers = Headers(headers or {})
-        self._content = content if content is not None else b""
+
+    def __init__(self, status_code: typing.Optional[int]=None, headers:
+        typing.Optional[HeaderTypes]=None, content: typing.Optional[
+        ContentDataTypes]=None, context: typing.Optional[Kwargs]=None) ->None:
+        """TODO: Implement this function"""
+        self.status_code = status_code
+        self._headers = Headers(headers) if headers is not None else Headers()
+        self._content = b""
+        if content is not None:
+            self.set_content(content)
+        self.context = context or {}
 
     @property
-    def headers(self) -> Headers:
-        headers = Headers({"Content-Type": "text/plain"})
-        if self._headers:
-            headers.update(self._headers)
-        return headers
+    def headers(self) ->Headers:
+        """TODO: Implement this function"""
+        return self._headers
 
-    def get_content(self) -> bytes:
-        content = self._content
+    def get_content(self) ->bytes:
+        """TODO: Implement this function"""
+        return self._content
 
-        if isinstance(content, Exception):
-            raise content
-
+    def set_content(self, content: ContentDataTypes) ->None:
+        """TODO: Implement this function"""
         if isinstance(content, bytes):
-            return content
-
-        if callable(content):
-            content = content(**self.context)
-
-        if isinstance(content, (list, dict)):
-            content = jsonlib.dumps(content)
-            if "Content-Type" not in self._headers:
-                self._headers["Content-Type"] = "application/json"
-
-        assert isinstance(content, str), "Invalid type of content"
-        content = content.encode("utf-8")  # TODO: Respect charset
-
-        return content
-
-    def set_content(self, content: ContentDataTypes) -> None:
-        self._content = content
-
+            self._content = content
+        elif isinstance(content, str):
+            self._content = content.encode('utf-8')
+        elif content is None:
+            self._content = b""
+        else:
+            # For other types, convert to string first then to bytes
+            self._content = str(content).encode('utf-8')
     content = property(get_content, set_content)
 
-    def clone(self, context: typing.Optional[Kwargs] = None) -> "ResponseTemplate":
+    def clone(self, context: typing.Optional[Kwargs]=None
+        ) ->'ResponseTemplate':
+        """TODO: Implement this function"""
+        new_context = self.context.copy()
+        if context is not None:
+            new_context.update(context)
+        
         return ResponseTemplate(
-            self.status_code, self._headers, self._content, context=context
+            status_code=self.status_code,
+            headers=dict(self._headers.items()) if self._headers else None,
+            content=self._content,
+            context=new_context
         )
 
 
