@@ -53,26 +53,12 @@ class HTTPXMock:
 
         return wrapper if func else self
 
-    def start(self) -> None:
+    def start(self) ->None:
         """
         Starts mocking httpx.
         """
-        # Unbound -> bound spy version of client._get_response
-        async def unbound_get_response(
-            client: BaseClient, request: AsyncRequest, **kwargs: typing.Any
-        ) -> AsyncResponse:
-            return await self._get_response_spy(client, request, **kwargs)
-
-        # Spy on client._get_response
-        self._patchers.append(
-            asynctest.mock.patch(
-                "httpx.client.BaseClient._get_response", new=unbound_get_response
-            )
-        )
-
-        # Start patching
-        for patcher in self._patchers:
-            patcher.start()
+        """TODO: Implement this function"""
+        pass
 
     def stop(self) -> None:
         """

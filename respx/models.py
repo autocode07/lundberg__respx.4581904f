@@ -29,11 +29,9 @@ class ResponseTemplate:
         self._content = content if content is not None else b""
 
     @property
-    def headers(self) -> Headers:
-        headers = Headers({"Content-Type": "text/plain"})
-        if self._headers:
-            headers.update(self._headers)
-        return headers
+    def headers(self) ->Headers:
+        """TODO: Implement this function"""
+        return self._headers
 
     def get_content(self) -> bytes:
         content = self._content
@@ -62,10 +60,9 @@ class ResponseTemplate:
 
     content = property(get_content, set_content)
 
-    def clone(self, context: typing.Optional[Kwargs] = None) -> "ResponseTemplate":
-        return ResponseTemplate(
-            self.status_code, self._headers, self._content, context=context
-        )
+    def clone(self, context: typing.Optional[Kwargs]=None) ->'ResponseTemplate':
+        """TODO: Implement this function"""
+        pass
 
 
 class RequestPattern:
