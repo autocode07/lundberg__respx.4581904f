@@ -62,9 +62,17 @@ class ResponseTemplate:
 
     content = property(get_content, set_content)
 
-    def clone(self, context: typing.Optional[Kwargs] = None) -> "ResponseTemplate":
+    def clone(self, context: typing.Optional[Kwargs]=None) ->'ResponseTemplate':
+        """TODO: Implement this function"""
+        new_context = self.context.copy()
+        if context is not None:
+            new_context.update(context)
+    
         return ResponseTemplate(
-            self.status_code, self._headers, self._content, context=context
+            status_code=self.status_code,
+            headers=dict(self._headers),
+            content=self._content,
+            context=new_context
         )
 
 

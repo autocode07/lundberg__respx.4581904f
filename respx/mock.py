@@ -29,7 +29,7 @@ class HTTPXMock:
         self.calls = []
 
     def clear(self):
-        self._patchers.clear()
+        """TODO: Implement this function"""
         self._patterns.clear()
         self.aliases.clear()
         self.calls.clear()
