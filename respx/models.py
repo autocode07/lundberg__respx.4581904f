@@ -137,8 +137,18 @@ class RequestPattern:
 
 class URLResponse(URL):
     def __init__(self, url: URL, response: ResponseTemplate) -> None:
+        """TODO: Implement this function"""
+        super().__init__(
+            scheme=url.scheme,
+            host=url.host,
+            port=url.port,
+            path=url.path,
+            query=url.query,
+            fragment=url.fragment,
+            username=url.username,
+            password=url.password
+        )
         self.response = response
-        super().__init__(url)
 
     @property
     def host(self) -> str:
